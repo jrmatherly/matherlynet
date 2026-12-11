@@ -196,7 +196,7 @@ export const work: WorkItem[] = [
   {
     title: "Primary data center, corporate offices & Azure",
     summary:
-      "Led the architecture of the new primary data center, a $2M project (10 racks, 1,400+ VMs, hundreds of applications). Built its Cisco Nexus 9K core, Palo Alto firewalls and ExpressRoute, and led its migration. Fitted out the full infrastructure for three corporate offices: the IT building (2015), the corporate headquarters (2016) and an office for payroll, procurement and other business units (2018). Established the Azure landing zone, with 1 Gbps ExpressRoute from both data centers and IPsec VPN backup.",
+      "Led the architecture of the new primary data center, a $2M project (10 racks, 1,400+ VMs, hundreds of applications). Built its 10-switch Cisco Nexus 9K network, Palo Alto firewalls and ExpressRoute, and led its migration. Fitted out the full infrastructure for three corporate offices: the IT building (2015), the corporate headquarters (2016) and an office for payroll, procurement and other business units (2018). Established the Azure landing zone, with 1 Gbps ExpressRoute from both data centers and IPsec VPN backup.",
     period: "2015 to 2021",
     result: "Primary data center, three offices, Azure with ExpressRoute; zero unplanned downtime",
     group: "Infrastructure",
@@ -245,7 +245,7 @@ export const career: Role[] = [
     title: currentTitle,
     start: "Jul 2021",
     highlights: [
-      "Designed and built the disaster recovery data center (2021), moved 400+ TB from HPE Nimble to Pure Storage, and replaced the Cisco UCS fleet (50+ blade servers across 10+ chassis) one blade at a time, all with zero unplanned downtime",
+      "Designed and built the disaster recovery data center (2021), moved 400+ TB from HPE Nimble to Pure Storage, and led the Cisco UCS refresh one blade at a time, consolidating 55 hosts to 39 and about 2,220 cores to 1,872, all with zero unplanned downtime",
       "Owns core infrastructure for 15,000+ employees and 1,200+ stores at 99.999% uptime while supporting PCI DSS and SOX requirements; leads a team of 4 with about $2M a year in renewals and operating spend",
       "Leads company-wide AI strategy and adoption; rolled out Microsoft Copilot and Copilot Studio to 600 users",
       "Cut about $300K a year in recurring spend by right-sizing licenses against usage and replacing paid tools with in-house platforms (SolarWinds with Zabbix and Grafana, ADAudit Plus with a custom auditing platform)",
@@ -293,7 +293,7 @@ export const career: Role[] = [
     start: "Apr 2015",
     end: "Jul 2021",
     highlights: [
-      "Led the architecture of the new primary data center, a $2M project (10 racks, 1,400+ VMs, hundreds of applications); built its Cisco Nexus 9K core, Palo Alto firewalls and ExpressRoute, and led its migration with zero unplanned downtime",
+      "Led the architecture of the new primary data center, a $2M project (10 racks, 1,400+ VMs, hundreds of applications); built its 10-switch Cisco Nexus 9K network, Palo Alto firewalls and ExpressRoute, and led its migration with zero unplanned downtime",
       "Fitted out the full infrastructure for two corporate offices: the corporate headquarters (2016) and an office for payroll, procurement and other business units (2018)",
       "Extended 802.1X with Aruba ClearPass to all three corporate offices (about 400 users each) and the manufacturing facility, assigning VLANs by user and device",
       "Established the Azure landing zone that now hosts most of the e-commerce and payments platforms: the tenant, VNets and peerings and about 20 subscriptions (50+ now)",
@@ -335,9 +335,9 @@ export const career: Role[] = [
 export const skills: { group: string; items: string[] }[] = [
   { group: "AI platform engineering", items: ["AI gateways & Model Context Protocol (MCP)", "Azure AI Foundry", "Copilot & Copilot Studio", "Anthropic & OpenAI", "Azure API Management (APIM)", "AI agents & agent skills", "Agent frameworks (Microsoft, Anthropic, OpenAI, open source)", "Agent memory & orchestration", "Prompt composition", "RAG, Graph-RAG & vector stores", "Model evaluations (Langfuse)", "LLMOps", "AI security & governance", "Responsible AI policy", "AI cost management (FinOps)", "AI enablement & adoption"] },
   { group: "Platform engineering & cloud", items: ["Kubernetes", "Docker", "Talos Linux", "Helm", "Terraform", "GitOps (Flux & Argo CD)", "CI/CD (GitHub Actions)", "Cilium", "External Secrets Operator", "Observability (OpenTelemetry, Grafana & Zabbix)", "ITIL", "Azure & ExpressRoute"] },
-  { group: "Networking", items: ["Cisco ASR & Nexus 9K", "Aruba / Meraki / Ubiquiti", "SD-WAN", "F5", "Infoblox", "Wireless", "WAN circuits"] },
+  { group: "Networking", items: ["Cisco ASR & Nexus 9K (NX-OS, vPC)", "Aruba / Meraki / Ubiquiti", "SD-WAN", "F5", "Infoblox", "Wireless", "WAN circuits"] },
   { group: "Security & identity", items: ["Palo Alto & GlobalProtect", "Meraki firewalls", "Aruba ClearPass (802.1X)", "Secret Server (PAM)", "Active Directory & Entra ID", "Microsoft 365", "Intune", "PCI DSS & SOX"] },
-  { group: "Data center", items: ["VMware & Hyper-V", "Cisco UCS", "HPE Nimble & Pure Storage", "Rubrik", "Zerto DR"] },
+  { group: "Data center", items: ["VMware & Hyper-V", "Cisco UCS (Manager, Intersight)", "HPE Nimble & Pure Storage", "Rubrik", "Zerto DR"] },
   { group: "Programming", items: ["Python", "TypeScript", "Go"] },
 ];
 
