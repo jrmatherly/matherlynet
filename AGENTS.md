@@ -156,8 +156,7 @@ out/                   aspire publish output (gitignored)
 - Security fixes skip the 7-day holds, which are for version updates (Renovate, `~/.npmrc`). A known advisory (a
   Dependabot alert or `pnpm audit`) is the trigger: the fix waits one day after the fixed version's release, then lands
   once CI is green. When no parent accepts the fixed version yet, pin it in `overrides` and delete the pin once the
-  parents move: `web/pnpm-workspace.yaml`'s comments give each entry's reason, and the root `package.json`'s `minimatch`
-  is GHSA-g3hv-75wg-m249.
+  parents move: `web/pnpm-workspace.yaml`'s comments give each entry's reason.
 - Keep `pmOnFail: ignore` in `web/pnpm-workspace.yaml` (its comment says why). Without it, any pnpm command rewrites the
   lockfile to two documents, even `pnpm --version`, and `--frozen-lockfile` accepts that. `tests/lockfile.test.ts` is
   the check that fails.
