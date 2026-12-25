@@ -340,7 +340,8 @@ A row holds a visitor key, the caller, the prompt and answer lengths, token coun
 never holds prompt text, answer text or an IP address. Prompt and answer text do not reach the logs or Sentry either.
 A model failure goes to both as a code, such as `playground: model failed (ECONNREFUSED)`: a connection failure,
 a status other than 503 (or a success with no body), an unreadable frame, or a 200 with no usable frame. A stream
-that drops mid-answer is reported as `playground: stream failed (<code>)`. A 503 and a timeout are not reported.
+that drops mid-answer is reported as `playground: stream failed (<code>)`. A 503 and a timeout are not reported. A
+model URL that does not parse or carries credentials is named in the log only.
 The visitor key is `u:<user id>` for a signed-in visitor. For anyone else it is a hash of `cf-connecting-ip`, keyed
 with `BETTER_AUTH_SECRET`, that changes every UTC day. An IPv6 visitor is counted per /64, the first four groups of
 the address, so rotating addresses inside one prefix does not reset the limits. The app deletes rows older than 30
