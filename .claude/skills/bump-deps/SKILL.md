@@ -31,7 +31,7 @@ Bring every direct dependency to its latest stable version as an exact pin, then
    comment and the test that covered it.
 8. Summarize: old → new per package, held-back packages with reasons, verification result. Don't commit unless asked.
 
-## Version caps (verified 2026-10-21; re-check when the reason may have changed)
+## Version caps (verified 2026-12-25; re-check when the reason may have changed)
 
 Renovate enforces the first three as `allowedVersions` rules in `.github/renovate.json5`; change a cap in both places.
 The drizzle cap has no Renovate rule: Renovate skips 1.0 only while it stays a prerelease.
@@ -62,7 +62,7 @@ The drizzle cap has no Renovate rule: Renovate skips 1.0 only while it stays a p
 
 - `packageManager` in `web/package.json` sets the pnpm that CI and the image install. Keep the local pnpm on the same
   version: `pmOnFail: ignore` (`web/pnpm-workspace.yaml`) means pnpm doesn't switch to the pin or warn about a mismatch.
-- On each bump, re-check every `overrides` entry (root `package.json`, `web/pnpm-workspace.yaml`): `npm view <parent>
+- On each bump, re-check every `overrides` entry (`web/pnpm-workspace.yaml`; root has none): `npm view <parent>
   dependencies` shows what a parent asks for. Delete an entry once its parents accept the fix or drop the package.
 - The Node major stays on 24 by the owner's decision (2026-10-31), so a bump doesn't move it. `withDockerfileBaseImage`
   in `apphost.mts` and the `@types/node` cap would move together, and `scripts/smoke-image.sh` proves the image.
