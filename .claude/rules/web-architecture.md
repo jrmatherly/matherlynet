@@ -47,34 +47,14 @@ web/
   src/lib/og.ts        share-card copy (ogCards), cardPalette(), ogImage(slug, site) with a ?v=<palette> cache key
   src/lib/theme-cookie.ts  browser helpers for ModeToggle and ThemeControls: remember() (one-year visitor theme
                        cookie) and syncThemeColor() (rebuilds the theme-color tags after a switch)
-  src/lib/playground.ts  the playground's simulated gateway (pure: parsers, SIM, send(), scenarios, replay(),
-                       scenarioCss(), and the row wording shared by SSR and the page script) and the live path's pure
-                       half: LIVE (its real values, except PROMPT_MAX, which sits beside it, and the caps and SQL
-                       windows in playground-io.ts), limitStep(), preRouting(), liveOutcome() (a call's decision and
-                       its reason), sseFrames()
-  src/lib/playground-io.ts  the live call's server half; the page script never imports it. liveModelOn()
-                       (PLAYGROUND_MODEL_URL set), parseCall() (form-encoded POST, 8 KB body cap), visitorKey() (the
-                       only playground reader of cf-connecting-ip, which auth.ts also gives better-auth; IPv6 keyed
-                       on its /64), liveIo (playground_call SQL on the playground's own pool; open() returns no
-                       load if its count fails; seats claimed under an advisory lock, so at most 3 are seated; model
-                       fetch to <base>/v1/chat/completions; a connection failure, any status but 503 (a 2xx with no
-                       body too), an unreadable frame and a stream that drops mid-answer (stage "stream") are
-                       reported), run() (one row, one decision; reports a 200 with no usable frame),
-                       respond() (text/event-stream, the 6 s deadline, 503 past 6 calls per process), report() (a
-                       code to Sentry and the log, never the caught error)
+  src/lib/playground.ts  the simulated gateway and the live path's pure half (see playground.md)
+  src/lib/playground-io.ts  the live call's server half: parsing, limits, model fetch, stream; never imported by the
+                       page script (see playground.md)
   src/lib/gateway-map.ts  GatewayMap's geometry (pure): layout() places nodes, wires, labels and region outlines and
                        throws when a label would not fit or would cross a lane, node or region edge (Geist widths;
                        Rect, Point, Segment, overlaps(), path() and width() exported for gateway-path.ts)
-  src/lib/gateway-path.ts  GatewayPath's geometry and timing (pure): FRAMES.wide and FRAMES.stacked (phone: true, 240
-                       wide), one requests table and SPEED; FIGURES is both drawn; draw(frame) returns a render-ready
-                       Figure (FONT[tone].class gives each label its classes) and throws when a name would not fit its
-                       box on two lines, a label would touch another label, a box, a lane or a check's dot, a check
-                       would sit off its line, boxes would overlap, a gateway line would leave its box or pass through
-                       another, an audit drop would not run from a gateway box's edge to the audit log's top in
-                       horizontals and verticals, the log would have fewer marks than requests, a phone frame would be
-                       wider than PHONE_MAX_W (246), no request would light a check, or an animation's keyTimes would
-                       leave the 12 s loop or not match its keyPoints, among others (check() is the list); FIGURES is
-                       computed at import, so a broken frame fails pnpm test before an image exists
+  src/lib/gateway-path.ts  GatewayPath's geometry and timing (pure); throws on a broken frame (see
+                       gateway-figure.md)
   src/data/gateway.ts  gates, callers, targets, guardrail categories, audit retention: shared by GatewayPath, GatewayMap
                        and the playground
   src/data/gateway-generations.ts  the two retired generations GatewayMap draws: hub, callers, services, upstreams,
@@ -109,11 +89,8 @@ web/
                         Availability (renders only when set);
                         writing: GatewayMap (static SVG map of a retired gateway generation, `generation` prop);
                         changelog: RailEntry; work: WorkCard (a row, slot for extra detail);
-                        playground: GatewayConsole (chips, panels, form, page script), TraceRow (one request's gates;
-                        `entry={null}` is the script's template), FlowTable (the audit log table), LogRow (one log
-                        row; `row={null}` is the script's template). All four take `live`. With it, GatewayConsole
-                        adds the answer box and the "Live values" list (from LIVE), and its script POSTs the
-                        visitor's own request to /api/playground
+                        playground: GatewayConsole (chips, panels, form, page script), TraceRow (one request's gates),
+                        FlowTable (the audit log table), LogRow (one log row); all four take `live`
   src/pages/           one job each: index (overview, perspectives), changelog (timeline: recruiter facts, roles with
                         highlights and their milestones), work (platforms by `workGroups`, newest first;
                         gateway generations), about (person: aboutHeadline, portrait, availability, skills,
@@ -133,9 +110,8 @@ web/
   e2e/                 Playwright against the Aspire stack: public pages, headers, sign-up -> verify (Mailpit)
                        -> sign-out -> password reset; each run creates an e2e-*@example.test user. account.spec.ts
                        also ages its session row in the database (APPDB_URI, loopback only: db.ts). live.spec.ts is
-                       /playground's live path, run in two passes: model off, then against tests/fake-llama.ts (a
-                       test for one mode skips itself on the other stack). Sign-up and reset call the live Have I
-                       Been Pwned range API, so a HIBP outage fails E2E; re-run the job. pwned.ts hard-codes the
+                       /playground's live path (see playground.md). Sign-up and reset call the live Have I Been Pwned
+                       range API, so a HIBP outage fails E2E; re-run the job. pwned.ts hard-codes the
                        URL; if HIBP outages fail the job twice, add an env var for that base URL and point E2E at a stub.
                        csp.spec.ts checks the CSP header on a built server (skips itself on dev); mail.ts reads
                        Mailpit (linkFromEmail()); global-setup.ts: see runtime.md

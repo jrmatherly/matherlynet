@@ -35,8 +35,7 @@ paths:
   `--plain-http` added to the helm registry commands.
 - `run:` steps use `bash -e` with no pipefail unless they set it (`shell: bash`, or `set -o pipefail`), so a
   pipeline's status is its last command's. When the left side must not fail silently, write to a file and grep that.
-- CI pins actions to commit SHAs, cancels superseded runs, and tags images with the commit SHA.
-  Images carry a build provenance attestation: `gh attestation verify oci://ghcr.io/jrmatherly/matherlynet/web:<sha>
+- Images carry a build provenance attestation: `gh attestation verify oci://ghcr.io/jrmatherly/matherlynet/web:<sha>
   -R jrmatherly/matherlynet`.
 - `publish-images.yml`'s `chart` job pushes the Helm chart to
   `oci://ghcr.io/jrmatherly/matherlynet/charts/matherlynet` as `0.<run number>.<run attempt>` (`appVersion` =

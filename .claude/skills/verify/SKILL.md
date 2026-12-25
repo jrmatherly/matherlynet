@@ -25,12 +25,12 @@ Run the project's checks and report the result.
   first-run failure and how many kept first-run logs it also failed in. A test that keeps failing first is a race to
   fix on the branch (confirm with `pnpm exec playwright test <spec>:<line> --repeat-each=15`).
 - The script unsets `NODE_ENV` (Aspire's `npm install` would prune dev dependencies under
-  `NODE_ENV=production`); run other `aspire`/`npm` commands with `env -u NODE_ENV` too. Playwright needs Chromium once:
-  `pnpm --dir web exec playwright install chromium`. Failure traces land in `web/test-results/`.
+  `NODE_ENV=production`); run other `aspire`/`npm` commands with `env -u NODE_ENV` too. Playwright needs Chromium
+  once per Playwright version: `pnpm --dir web exec playwright install chromium`. Failure traces land in
+  `web/test-results/`.
 - A FAIL on "Aspire smoke test" with certificate errors in `aspire logs` means the dev certificate isn't
   trusted: ask the user to run `aspire certs trust` (interactive).
 - The web build needs no database; a build failure is a code problem, not an environment one.
 - It doesn't cover publish output or the production image (CI's e2e job does). For AppHost, chart or Dockerfile
   changes also run `aspire publish -o out/compose`, `DEPLOY_TARGET=k8s aspire publish -o out/k8s` and
   `scripts/check-chart.sh out/k8s` (see `.claude/rules/apphost.md`).
-- Playwright's Chromium is per Playwright version: after a bump, run the install line above again.

@@ -77,26 +77,7 @@ How the site is put together and why. The file-by-file map is `web-architecture.
   lazy, so a phone never downloads the one /changelog hides below `md`. `pages.test.ts` pins this.
 - The home gateway figure (`GatewayPath.astro`), its engine and its SVG snapshots: see
   `.claude/rules/gateway-figure.md`.
-- /playground is a browser simulation of the gateway, with a live path when `PLAYGROUND_MODEL_URL` is set. Live, the
-  page POSTs the visitor's own request to `/api/playground`, and the server checks it, sends it to a self-hosted
-  model and streams the answer back. The scenario chips and the no-script replay stay simulated in both modes.
-  `lib/playground.ts` is pure and shared by the SSR replay, the page script, the server and the tests; every invented
-  value lives in its `SIM` and is labelled demo or example on the page. The live path's real values live in its
-  `LIVE`, except `PROMPT_MAX` beside it, and `BODY_MAX`, `BODY_MS`, `IN_FLIGHT_MAX` and the SQL's hour and day windows
-  in `lib/playground-io.ts`. That file is server-only (the `playground_call` row, the model fetch, the stream). The
-  page script must not import it. Prompt text must never be bound to a query or logged (a failed query's error
-  quotes its parameters).
-  A live "routed" decision's target is a branded `LiveTarget` (`playground.ts`) that only `liveModel()` makes, so the
-  page shows the model id the call really used.
-  `data/gateway.ts` is the one list of gates, callers and targets that the home figure and the playground share.
-  The scenario chips switch panels with generated CSS (`scenarioCss()`, an inline `<style>` whose hash
-  `GatewayConsole.astro` registers with `Astro.csp`). Without script each panel shows its scenario's `replay()`
-  and the log shows `RECORDED_TOUR`.
-  A model-on E2E run reads and seeds `playground_call` through the stack's `APPDB_URI` and, when it ends, deletes
-  every row created while it ran (any other live call on that stack included), so runs don't use up the 300-a-day site
-  cap. A run killed midway leaves its rows: inside the site-daily test, 300 seeded seated rows that refuse every local
-  live call until the next model-on run deletes them or you run
-  `delete from playground_call where visitor = 'e2e-seed'`.
+- /playground, its live path, its table and its E2E passes: see `.claude/rules/playground.md`.
 - The writing post on the three gateway generations draws the two retired ones with `GatewayMap.astro` (static SVG,
   one `generation` prop; data in `data/gateway-generations.ts`). Its geometry is `lib/gateway-map.ts`, pure: `layout()`
   measures labels with Geist advance widths and throws, naming the label, when text would not fit its box or would

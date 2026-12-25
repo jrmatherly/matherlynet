@@ -164,8 +164,8 @@ server/browser switches are runtime settings on `/admin` (an https DSN on a publ
 The Sentry project also scrubs at ingest, as a backstop for the SDK settings: Security & Privacy has "Prevent Storing
 of IP Addresses" on and the Advanced Data Scrubbing rule `[Remove] [Anything] from [$user.geo.**]`. A new project needs
 both set again. A settings change took a few minutes to apply to new events (measured 2026-11-01). `/privacy` describes
-what these settings exclude and states the Sentry region and retention, the mail provider and the 30-day backup
-retention (home-cluster's `objectstore.yaml`), so update it if any of them change.
+what these settings exclude and states the Sentry region and retention, the mail provider and the backup retention
+(home-cluster's `objectstore.yaml`, section 9), so update it if any of them change.
 
 ## 7. Kubernetes
 
@@ -181,11 +181,6 @@ helm show chart oci://ghcr.io/jrmatherly/matherlynet/charts/matherlynet --versio
 The chart deploys web only: a Deployment (`matherlynet-web-deployment`) behind a ClusterIP Service
 (`matherlynet-web-service:4321`), its ConfigMap (`matherlynet-web-config`) and its Secret
 (`matherlynet-web-secrets`). The container is named `web` and pods carry `app.kubernetes.io/component: web`.
-Charts up to 0.29.1 named the four objects without the `matherlynet-` prefix: when you upgrade from one, repoint
-anything that names them (a route to `web-service:4321`, a patch on Deployment `web-deployment`) in the same change.
-That upgrade is not a rolling update: Helm deletes the old objects and creates the new ones, so the site is down
-from the old pod's stop until the new pod is ready (on one cluster, 8 s to the new container's start, 7 s of it the
-image pull).
 Routing to web is yours to add.
 There is no Postgres and no Aspire dashboard in the chart. The chart package on GHCR is public, so a cluster pulls
 it without a secret.
@@ -470,7 +465,7 @@ docker compose exec -T pg sh -c 'PGPASSWORD="$POSTGRES_PASSWORD" psql -U postgre
 
 CloudNativePG backs up the `matherlynet-db` cluster itself: a `ScheduledBackup` runs daily at 03:00 UTC through the
 barman-cloud plugin, which also archives WAL continuously, into the object store that the `postgres-backup`
-`ObjectStore` names (a Cloudflare R2 bucket, 30-day retention). They live in the home-cluster repository: the
+`ObjectStore` names (a Cloudflare R2 bucket, 7-day retention). They live in the home-cluster repository: the
 `ScheduledBackup` in `kubernetes/apps/matherlynet/matherlynet/app/scheduledbackup.yaml`, the plugin and WAL archiving
 in `cluster.yaml` beside it, and the `ObjectStore` in `kubernetes/components/postgres/objectstore.yaml`. Nothing in
 this repository runs or checks them, and a failure (expired R2 credentials, say) stops both backups and WAL archiving

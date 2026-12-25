@@ -2,8 +2,8 @@
 
 This file provides guidance to AI coding agents when working with code in this repository. Area detail lives in
 `.claude/rules/`: Claude Code loads each file when it touches matching paths; other tools should read the one for
-the area they change (`apphost.md`, `database.md`, `gateway-figure.md`, `integrations.md`, `runtime.md`,
-`web-architecture.md`, `web-patterns.md`, `workflows.md`).
+the area they change (`apphost.md`, `database.md`, `gateway-figure.md`, `integrations.md`,
+`playground.md`, `runtime.md`, `web-architecture.md`, `web-patterns.md`, `workflows.md`).
 
 <!-- AUTO-MANAGED: project-description -->
 ## Overview
@@ -33,7 +33,7 @@ to it, to `ghcr.io/jrmatherly/matherlynet`.
 | Compose web host port | `Web__HostPort=none` (default, cloudflared on the compose network) / `loopback` / `public` |
 | Enable Umami | `Umami__Enabled=true aspire start` (`Umami__Public=true` at publish time adds a Compose host port) |
 | Change Umami's admin password | `UMAMI_URL=<url> UMAMI_NEW_PASSWORD=<8+ chars> node scripts/umami-set-password.mjs` |
-| Live playground with a fake model | `node web/tests/fake-llama.ts 18080`, `aspire secret set Parameters:playground-model-url http://127.0.0.1:18080`, then `aspire stop && aspire start`. To turn it off, `aspire secret delete Parameters:playground-model-url` and restart. E2E's effect on `playground_call`: `.claude/rules/web-patterns.md` |
+| Live playground with a fake model | `node web/tests/fake-llama.ts 18080`, `aspire secret set Parameters:playground-model-url http://127.0.0.1:18080`, then `aspire stop && aspire start`. To turn it off, `aspire secret delete Parameters:playground-model-url` and restart. E2E's effect on `playground_call`: `.claude/rules/playground.md` |
 | Push images (CI does this) | `aspire do push` after `docker login ghcr.io` |
 
 <!-- END AUTO-MANAGED -->
