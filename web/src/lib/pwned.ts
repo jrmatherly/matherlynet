@@ -92,8 +92,9 @@ async function isBreached(password: string, timeoutMs: number): Promise<boolean>
 
 // Have I Been Pwned, checked before the endpoint runs. Replaces better-auth's haveIBeenPwned plugin, which checks
 // inside password.hash. Before 1.7.8 /reset-password had consumed the token by then, so a refused password burned the
-// reset link (better-auth#10632, fixed by #11646); its lookup still has no timeout or abort (checked on better-auth 1.7.30). Re-evaluate
-// this plugin once #11051 ships.
+// reset link (better-auth#10632, fixed by #11646). Its lookup still has no timeout or abort (checked on better-auth 1.7.30;
+// #11051, which added one, was closed unmerged). Re-evaluate this plugin once better-auth bounds that lookup, the
+// response body included.
 // Fails closed: if the lookup fails or takes longer than timeoutMs, the password is refused with a 503. It runs
 // before the endpoint's own validation, so during an outage sign-up, reset, signed-in password changes, permitted
 // admins and server-side user creation get the 503 (the rate limiter bounds them). Requests the route would refuse
