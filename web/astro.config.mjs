@@ -87,7 +87,7 @@ export default defineConfig({
     build: { sourcemap: "hidden" },
     plugins: [
       tailwindcss(),
-      sentryVitePlugin({ telemetry: false, sourcemaps: { disable: "disable-upload" }, release: { inject: false, create: false } }),
+      sentryVitePlugin({ telemetry: false, sourcemaps: { upload: false }, release: { inject: false, create: false } }),
     ],
   },
 });
